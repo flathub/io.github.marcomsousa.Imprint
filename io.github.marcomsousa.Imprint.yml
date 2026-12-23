@@ -34,6 +34,11 @@ modules:
       - type: archive
         url: https://github.com/OpenPrinting/libcups/releases/download/v3.0.5/libcups-3.0.5-source.tar.gz
         sha256: ac7518fcdf363f55b2b5962fc9acea9c978ee535b80952b5886804d6a23f9159
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/OpenPrinting/libcups/releases/latest
+          version-query: '.tag_name | sub("^v"; "")'
+          url-query: '.assets[] | select(.name == "libcups-" + $version + "-source.tar.gz") | .browser_download_url'
 
   - name: poppler-data
     buildsystem: cmake-ninja
@@ -43,6 +48,11 @@ modules:
       - type: archive
         url: https://poppler.freedesktop.org/poppler-data-0.4.12.tar.gz
         sha256: c835b640a40ce357e1b83666aabd95edffa24ddddd49b8daff63adb851cdab74
+        x-checker-data:
+          type: anitya
+          project-id: 3687
+          stable-only: true
+          url-template: https://poppler.freedesktop.org/poppler-data-$version.tar.gz
 
   - name: poppler
     buildsystem: cmake-ninja
@@ -78,6 +88,11 @@ modules:
       - type: archive
         url: https://poppler.freedesktop.org/poppler-26.12.0.tar.xz
         sha256: 1c15f3b4ce790e30bc3c4d32d98efb068a4d48701820ea377d257ced083be024
+        x-checker-data:
+          type: anitya
+          project-id: 3686
+          stable-only: true
+          url-template: https://poppler.freedesktop.org/poppler-$version.tar.xz
 
   - name: imprint
     buildsystem: simple
@@ -101,6 +116,6 @@ modules:
     sources:
       - type: git
         url: https://github.com/marcomsousa/imprint.git
-        tag: v0.4.0
-        commit: a8bf426a22e525e1aba665550b4cff0a9fa41b21
+        tag: v0.5.2
+        commit: 1af5c1df857115717fd9c265f13184fc53f59965
       - cargo-sources.json
