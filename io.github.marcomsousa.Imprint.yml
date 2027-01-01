@@ -116,6 +116,6 @@ modules:
     sources:
       - type: git
         url: https://github.com/marcomsousa/imprint.git
-        tag: v0.6.0
-        commit: a2985ab4bda1706e3815205c8d7f4d838a824e7d
+        tag: v0.7.0
+        commit: 425a192f88368687883c7783e9b651e655c20aa6
       - cargo-sources.json
